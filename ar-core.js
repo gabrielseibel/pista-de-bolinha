@@ -308,6 +308,7 @@ export function createCore(opts = {}) {
   function buzz(ms = 8) {
     const now = performance.now();
     if (now - lastBuzz < 45 || !navigator.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     lastBuzz = now; try { navigator.vibrate(ms); } catch (_) {}
   }
 
